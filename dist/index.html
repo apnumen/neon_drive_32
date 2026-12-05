@@ -231,7 +231,12 @@ header .logo{transform:translateX(calc(-50% + 5px))}
     const welcome = document.getElementById('welcome');
     const drive = document.getElementById('drive');
     const start = document.getElementById('start');
-    start.addEventListener('click', () => window.open('https://disk.yandex.ru/d/91rrXvX6YzrIGQ', '_blank', 'noopener'));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#landing .album')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.open('https://disk.yandex.ru/d/91rrXvX6YzrIGQ', '_blank', 'noopener');
+    }, true);
     const sound = document.getElementById('sound');
 
     if (typeof start.onclick !== 'function' || typeof sound.onclick !== 'function') {
